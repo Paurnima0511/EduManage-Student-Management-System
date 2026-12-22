@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+
+    <title>EduManage | Student Management System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js for dashboard charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="#">
+            <span class="brand-mark">E</span>
+            <span class="brand-name">Edu<span>Manage</span></span>
+        </a>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="nav-menu">
+            <button class="nav-link active" data-page="dashboard">
+                <span class="nav-icon">▦</span> Dashboard
+            </button>
+
+            <button class="nav-link" data-page="students">
+                <span class="nav-icon">♙</span> Students
+            </button>
+
+            <button class="nav-link" data-page="courses">
+                <span class="nav-icon">▤</span> Courses
+            </button>
+
+            <button class="nav-link" data-page="attendance">
+                <span class="nav-icon">◷</span> Attendance
+            </button>
+
+            <button class="nav-link" data-page="fees">
+                <span class="nav-icon">₹</span> Fees Management
+            </button>
+
+            <button class="nav-link" data-page="reports">
+                <span class="nav-icon">▥</span> Reports
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <div class="help-icon">✦</div>
+                <strong>Need a hand?</strong>
+                <p>Manage your institution with ease.</p>
+                <a href="mailto:support@example.com">Contact Support ↗</a>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System ready
+                <span class="status-version">v1.0</span>
+            </div>
+
+        </div>
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <button class="icon-button mobile-menu" id="menuToggle">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+                <span>Pages</span>
+                <b>/</b>
+                <strong id="pageTitle">Dashboard</strong>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="today-date" id="currentDate"></span>
+
+                <button class="icon-button notification-button">
+                    ♧<i></i>
+                </button>
+
+                <div class="profile">
+                    <div class="avatar">AD</div>
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+
+            </div>
+        </header>
+
+
+        <div class="page-wrap">
+
+            <!-- DASHBOARD -->
+            <section class="page-section active" id="dashboard">
+
+                <div class="welcome-row">
+                    <div>
+                        <p class="eyebrow">OVERVIEW</p>
+                        <h1>Good morning, Admin! 👋</h1>
+                        <p class="muted">
+                            Here's what's happening in your institution today.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary" data-open="studentModal">
+                        ＋ Add New Student
+                    </button>
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Students</span>
+                            <span class="stat-icon purple">♙</span>
+                        </div>
+                        <div class="stat-value" id="totalStudents">0</div>
+                        <div class="stat-foot">
+                            <span class="trend neutral">● Live count</span>
+                            <span>Registered students</span>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Active Students</span>
+                            <span class="stat-icon green">✓</span>
+                        </div>
+                        <div class="stat-value" id="activeStudents">0</div>
+                        <div class="stat-foot">
+                            <span class="trend positive">● Active</span>
+                            <span>Currently enrolled</span>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Courses</span>
+                            <span class="stat-icon orange">▤</span>
+                        </div>
+                        <div class="stat-value" id="totalCourses">0</div>
+                        <div class="stat-foot">
+                            <span class="trend neutral">● Available</span>
+                            <span>Learning programs</span>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Pending Fees</span>
+                            <span class="stat-icon pink">₹</span>
+                        </div>
+                        <div class="stat-value" id="pendingFees">₹0</div>
+                        <div class="stat-foot">
+                            <span class="trend warning">● To collect</span>
+                            <span>Outstanding balance</span>
+                        </div>
+                    </article>
+
+                </div>
+
+
+                <!-- DASHBOARD CHARTS -->
+                <div class="content-grid dashboard-charts">
+
+                    <article class="panel chart-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Student Enrollment</h2>
+                                <p class="muted">Monthly enrollment overview</p>
+                            </div>
+                            <span class="panel-chip">This year</span>
+                        </div>
+
+                        <div class="chart-box">
+                            <canvas id="enrollmentChart"></canvas>
+                        </div>
+                    </article>
+
+
+                    <article class="panel chart-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Attendance Overview</h2>
+                                <p class="muted">Today's attendance</p>
+                            </div>
+                            <span class="panel-chip">Today</span>
+                        </div>
+
+                        <div class="attendance-summary">
+
+                            <div class="donut-wrap">
+                                <canvas id="attendanceChart"></canvas>
+
+                                <div class="donut-center">
+                                    <strong id="attendanceRate">0%</strong>
+                                    <small>Present</small>
+                                </div>
+                            </div>
+
+                            <div class="legend-list">
+                                <div>
+                                    <i class="legend-dot present"></i>
+                                    <span>Present</span>
+                                    <strong id="presentCount">0</strong>
+                                </div>
+
+                                <div>
+                                    <i class="legend-dot absent"></i>
+                                    <span>Absent</span>
+                                    <strong id="absentCount">0</strong>
+                                </div>
+
+                                <div>
+                                    <i class="legend-dot unmarked"></i>
+                                    <span>Not marked</span>
+                                    <strong id="unmarkedCount">0</strong>
+                                </div>
+                            </div>
+
+                        </div>
+                    </article>
+
+                </div>
+
+
+                <!-- RECENT STUDENTS AND COURSE CHART -->
+                <div class="content-grid lower-grid">
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Recent Students</h2>
+                                <p class="muted">Latest student registrations</p>
+                            </div>
+
+                            <button class="text-button" data-go="students">
+                                View all →
+                            </button>
+                        </div>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Course</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="recentStudentsTable">
+                                    <tr>
+                                        <td colspan="3" class="empty-cell">
+                                            No students yet. Add your first student.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Course Distribution</h2>
+                                <p class="muted">Students by course</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-box small-chart">
+                            <canvas id="courseChart"></canvas>
+                        </div>
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- STUDENTS -->
+            <section class="page-section" id="students">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">MANAGEMENT</p>
+                        <h1>Students</h1>
+                        <p class="muted">
+                            Manage student records, enrollment and status.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary" data-open="studentModal">
+                        ＋ Add Student
+                    </button>
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="toolbar">
+
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input
+                                id="studentSearch"
+                                type="search"
+                                placeholder="Search by name, email or ID..."
+                            >
+                        </div>
+
+                        <select id="studentStatusFilter" class="select-control">
+                            <option value="all">All statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+
+                        <select id="studentCourseFilter" class="select-control">
+                            <option value="all">All courses</option>
+                        </select>
+
+                    </div>
+
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Student</th>
+                                    <th>Email</th>
+                                    <th>Course</th>
+                                    <th>Joined</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="studentsTable"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer" id="studentCountLabel">
+                        0 students
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- COURSES -->
+            <section class="page-section" id="courses">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">ACADEMICS</p>
+                        <h1>Courses</h1>
+                        <p class="muted">
+                            Create and maintain your institution's courses.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary" data-open="courseModal">
+                        ＋ Add Course
+                    </button>
+                </div>
+
+                <div class="course-grid" id="courseGrid"></div>
+
+            </section>
+
+
+            <!-- ATTENDANCE -->
+            <section class="page-section" id="attendance">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DAILY RECORDS</p>
+                        <h1>Attendance</h1>
+                        <p class="muted">
+                            Mark and review student attendance by date.
+                        </p>
+                    </div>
+
+                    <div class="inline-control">
+                        <label for="attendanceDate">Attendance date</label>
+                        <input
+                            type="date"
+                            id="attendanceDate"
+                            class="select-control"
+                        >
+                    </div>
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Attendance Register</h2>
+                            <p class="muted">
+                                Select present or absent for each student.
+                            </p>
+                        </div>
+
+                        <button class="btn btn-primary btn-small" id="saveAttendance">
+                            Save Attendance
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Course</th>
+                                    <th>Attendance</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="attendanceTable"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-footer" id="attendanceMessage">
+                        Attendance is stored separately for each date.
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FEES -->
+            <section class="page-section" id="fees">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">FINANCE</p>
+                        <h1>Fees Management</h1>
+                        <p class="muted">
+                            Track course fees, payments and outstanding balances.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-primary" data-open="paymentModal">
+                        ＋ Record Payment
+                    </button>
+                </div>
+
+
+                <div class="stats-grid compact-stats">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Fees</span>
+                            <span class="stat-icon purple">₹</span>
+                        </div>
+                        <div class="stat-value" id="feeTotal">₹0</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Collected</span>
+                            <span class="stat-icon green">✓</span>
+                        </div>
+                        <div class="stat-value" id="feeCollected">₹0</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Outstanding</span>
+                            <span class="stat-icon pink">⌛</span>
+                        </div>
+                        <div class="stat-value" id="feeOutstanding">₹0</div>
+                    </article>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Student Fee Ledger</h2>
+                            <p class="muted">
+                                Payment history and remaining balance
+                            </p>
+                        </div>
+
+                        <button class="btn btn-outline btn-small" id="exportFees">
+                            Export CSV ↓
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Course</th>
+                                    <th>Total Fee</th>
+                                    <th>Paid</th>
+                                    <th>Balance</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="feesTable"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REPORTS -->
+            <section class="page-section" id="reports">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">INSIGHTS</p>
+                        <h1>Reports & Analytics</h1>
+                        <p class="muted">
+                            A snapshot of enrollment and fee collection.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-outline" id="exportStudents">
+                        Export Students CSV ↓
+                    </button>
+                </div>
+
+
+                <div class="content-grid report-grid">
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Enrollment Trend</h2>
+                                <p class="muted">Registrations by month</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-box">
+                            <canvas id="reportEnrollmentChart"></canvas>
+                        </div>
+                    </article>
+
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Fee Collection</h2>
+                                <p class="muted">Paid vs outstanding</p>
+                            </div>
+                        </div>
+
+                        <div class="chart-box">
+                            <canvas id="feeChart"></canvas>
+                        </div>
+                    </article>
+
+                </div>
+
+
+                <div class="panel report-note">
+                    <h2>Report summary</h2>
+                    <p id="reportSummary" class="muted">
+                        Add students and record payments to see your institution's summary.
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <footer class="footer">
+            © <span id="year"></span> EduManage. Built for smarter institution management.
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- ADD / EDIT STUDENT MODAL -->
+<div class="modal-backdrop" id="studentModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">STUDENT RECORD</p>
+                <h2 id="studentModalTitle">Add New Student</h2>
+            </div>
+
+            <button class="close-button" data-close="studentModal">×</button>
+        </div>
+
+
+        <form id="studentForm">
+
+            <input type="hidden" id="studentId">
+
+            <div class="form-grid">
+
+                <label>
+                    Full name
+                    <input
+                        id="studentName"
+                        required
+                        maxlength="70"
+                        placeholder="e.g. Aditi Sharma"
+                    >
+                </label>
+
+                <label>
+                    Email address
+                    <input
+                        id="studentEmail"
+                        type="email"
+                        required
+                        placeholder="student@example.com"
+                    >
+                </label>
+
+                <label>
+                    Phone number
+                    <input
+                        id="studentPhone"
+                        type="tel"
+                        placeholder="10-digit phone"
+                    >
+                </label>
+
+                <label>
+                    Course
+                    <select id="studentCourse" required></select>
+                </label>
+
+                <label>
+                    Enrollment date
+                    <input id="studentJoinDate" type="date" required>
+                </label>
+
+                <label>
+                    Status
+                    <select id="studentStatus">
+                        <option>Active</option>
+                        <option>Inactive</option>
+                    </select>
+                </label>
+
+            </div>
+
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-close="studentModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Student
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ADD / EDIT COURSE MODAL -->
+<div class="modal-backdrop" id="courseModal">
+
+    <div class="modal modal-sm">
+
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">ACADEMIC SETUP</p>
+                <h2 id="courseModalTitle">Add New Course</h2>
+            </div>
+
+            <button class="close-button" data-close="courseModal">×</button>
+        </div>
+
+
+        <form id="courseForm">
+
+            <input type="hidden" id="courseId">
+
+            <label>
+                Course name
+                <input id="courseName" required placeholder="e.g. Web Development">
+            </label>
+
+            <label>
+                Course duration
+                <input id="courseDuration" required placeholder="e.g. 6 months">
+            </label>
+
+            <label>
+                Course fee (₹)
+                <input
+                    id="courseFee"
+                    type="number"
+                    min="0"
+                    required
+                    placeholder="e.g. 15000"
+                >
+            </label>
+
+            <label>
+                Description
+                <textarea
+                    id="courseDescription"
+                    rows="3"
+                    placeholder="Short course description"
+                ></textarea>
+            </label>
+
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-close="courseModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Course
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- RECORD PAYMENT MODAL -->
+<div class="modal-backdrop" id="paymentModal">
+
+    <div class="modal modal-sm">
+
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">FEE ENTRY</p>
+                <h2>Record Payment</h2>
+            </div>
+
+            <button class="close-button" data-close="paymentModal">×</button>
+        </div>
+
+
+        <form id="paymentForm">
+
+            <label>
+                Student
+                <select id="paymentStudent" required></select>
+            </label>
+
+            <label>
+                Amount received (₹)
+                <input
+                    id="paymentAmount"
+                    type="number"
+                    min="1"
+                    required
+                    placeholder="Enter amount"
+                >
+            </label>
+
+            <label>
+                Payment date
+                <input id="paymentDate" type="date" required>
+            </label>
+
+            <label>
+                Payment note
+                <input id="paymentNote" placeholder="e.g. First installment">
+            </label>
+
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-close="paymentModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Payment
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
